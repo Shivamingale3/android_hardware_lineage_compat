@@ -320,6 +320,15 @@ cc_library_shared {
     name: "libgui_buffer_shim_vendor",
     defaults: ["libgui_shim_defaults"],
     srcs: ["libgui/BufferItemConsumer.cpp"],
+    // AOSPA's libgui_vendor (unlike LineageOS') exports no headers.
+    header_libs: [
+        "libbinder_headers",
+        "libgui_headers",
+        "libmath_headers",
+        "libnativebase_headers",
+        "libnativewindow_headers",
+        "libui_headers",
+    ],
     shared_libs: [
         "libgui_vendor",
         "libutils",
